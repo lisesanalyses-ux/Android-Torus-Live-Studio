@@ -7,12 +7,14 @@
 <title>ORBITAL SACRED PRO</title>
 <style>
   :root { --bg:#06080d; --panel:#0e131f; --card:#161d2e; --border:#26314a; --text:#f8fafc; --muted:#64748b; --kick:#facc15; --snare:#f43f5e; --hat:#38bdf8; --bass:#a855f7; --orbit:#10b981; --warn:#f59e0b; --torus:#fb7185; }
-  * { box-sizing:border-box; margin:0; padding:0; font-family:system-ui,sans-serif; touch-action:none; -webkit-tap-highlight-color:transparent; user-select:none; }
-  html, body { background:var(--bg); color:var(--text); height:100%; width:100%; overflow:hidden; display:flex; flex-direction:column; }
-  header { background:var(--panel); border-bottom:1px solid var(--border); padding:5px 10px; display:flex; justify-content:space-between; align-items:center; gap:5px; flex-wrap:wrap; z-index:25; }
-  .brand { font-weight:900; font-size:0.86rem; letter-spacing:0.8px; } .brand span { color:var(--torus); }
+  * { box-sizing:border-box; margin:0; padding:0; font-family:system-ui,sans-serif; -webkit-tap-highlight-color:transparent; user-select:none; }
+  html, body { background:var(--bg); color:var(--text); min-height:100%; width:100%; overflow-x:hidden; overflow-y:auto; touch-action:pan-y; display:flex; flex-direction:column; }
+  @media (orientation:landscape) { html, body { height:100%; overflow:hidden; } }
+
+  header { position:sticky; top:0; background:var(--panel); border-bottom:1px solid var(--border); padding:5px 8px; display:flex; justify-content:space-between; align-items:center; gap:4px; flex-wrap:wrap; z-index:30; }
+  .brand { font-weight:900; font-size:0.84rem; letter-spacing:0.6px; } .brand span { color:var(--torus); }
   .row { display:flex; align-items:center; gap:4px; flex-wrap:wrap; }
-  button { background:var(--card); color:var(--text); border:1px solid var(--border); padding:5px 8px; border-radius:7px; font-weight:800; font-size:0.7rem; min-height:33px; cursor:pointer; }
+  button { background:var(--card); color:var(--text); border:1px solid var(--border); padding:5px 8px; border-radius:7px; font-weight:800; font-size:0.7rem; min-height:33px; cursor:pointer; touch-action:manipulation; }
   button:active { transform:scale(0.94); }
   button.active { background:var(--hat); color:#04101a; border-color:var(--hat); }
   button.torus-on { background:var(--torus); color:#1f050a; border-color:#fda4af; }
@@ -22,8 +24,10 @@
   button.gyro-on { background:var(--warn); color:#1a0f00; }
   button.rec-on { background:#ef4444; color:#fff; animation:blink 1s infinite; }
   @keyframes blink { 50% { opacity:0.5; } }
-  .stage-grid { flex:1; display:grid; grid-template-columns:0.92fr 0.96fr 1.12fr; gap:7px; padding:7px; overflow:hidden; }
-  @media (orientation:portrait) { html, body { overflow-y:auto; height:auto; } .stage-grid { grid-template-columns:1fr; overflow:visible; } }
+
+  .stage-grid { flex:1; display:grid; grid-template-columns:0.92fr 0.96fr 1.12fr; gap:8px; padding:8px; }
+  @media (orientation:portrait) { .stage-grid { grid-template-columns:1fr; padding-bottom:24px; } }
+
   .zone { background:var(--panel); border:1px solid var(--border); border-radius:14px; padding:8px; display:flex; flex-direction:column; justify-content:space-between; gap:6px; }
   .zone-hdr { display:flex; justify-content:space-between; align-items:center; }
   .zone-lbl { font-size:0.62rem; text-transform:uppercase; color:var(--muted); font-weight:800; }
@@ -33,25 +37,29 @@
   .genre-grid { display:grid; grid-template-columns:repeat(5,1fr); gap:3px; }
   .genre-btn { padding:4px 2px; font-size:0.62rem; min-height:30px; }
   .mixer-grid { display:grid; grid-template-columns:repeat(5,1fr); gap:4px; flex:1; }
-  .mix-pad { border-radius:9px; border:2px solid var(--border); background:var(--card); display:flex; flex-direction:column; align-items:center; justify-content:center; font-weight:900; font-size:0.63rem; min-height:48px; }
+  .mix-pad { border-radius:9px; border:2px solid var(--border); background:var(--card); display:flex; flex-direction:column; align-items:center; justify-content:center; font-weight:900; font-size:0.63rem; min-height:48px; touch-action:manipulation; }
   .mix-pad.selected { box-shadow:0 0 0 2px #fff; }
   .mix-pad.muted { opacity:0.28; border-style:dashed; }
+
   .center-zone { align-items:center; justify-content:space-between; }
-  canvas#geoCanvas { width:100%; max-width:255px; height:auto; display:block; }
+  canvas { touch-action:none; }
+  canvas#geoCanvas { width:100%; max-width:265px; height:auto; display:block; }
   .hint-pill { font-size:0.62rem; color:var(--muted); text-align:center; }
   .macro-bar { display:grid; grid-template-columns:repeat(3,1fr); gap:5px; width:100%; }
   .macro-box { background:var(--card); padding:5px; border-radius:8px; text-align:center; border:1px solid var(--border); }
   .macro-box span { display:block; font-size:0.62rem; font-weight:900; margin-bottom:2px; }
   .macro-box input { width:100%; height:22px; accent-color:var(--hat); touch-action:auto; }
-  .deck-screen { flex:1; min-height:175px; border-radius:12px; overflow:hidden; border:1px solid var(--border); background:#05070b; position:relative; }
+
+  .deck-screen { flex:1; min-height:215px; border-radius:12px; overflow:hidden; border:1px solid var(--border); background:#05070b; position:relative; }
   canvas#hexCanvas, canvas#torusCanvas, canvas#xyCanvas { width:100%; height:100%; display:block; }
   .hidden { display:none !important; }
   .fx-grid { display:grid; grid-template-columns:repeat(5,1fr); gap:4px; }
-  .fx-btn { min-height:38px; font-size:0.62rem; background:#1c2538; padding:2px; }
+  .fx-btn { min-height:40px; font-size:0.62rem; background:#1c2538; padding:2px; }
   .fx-btn.engaged { background:var(--warn); color:#000; }
   .fx-btn.mirror-on { background:#ec4899; color:#fff; }
   .fx-btn.chord-on { background:#10b981; color:#022c22; }
-  .studio-drawer { position:fixed; inset:46px 0 0 0; background:rgba(6,8,13,0.98); z-index:20; padding:10px; display:none; flex-direction:column; gap:8px; overflow-y:auto; touch-action:pan-y; }
+
+  .studio-drawer { position:fixed; inset:46px 0 0 0; background:rgba(6,8,13,0.98); z-index:25; padding:10px; display:none; flex-direction:column; gap:8px; overflow-y:auto; touch-action:pan-y; }
   .studio-drawer.open { display:flex; }
   .st-card { background:var(--panel); border:1px solid var(--border); border-radius:12px; padding:9px; }
   .st-card h3 { font-size:0.68rem; text-transform:uppercase; color:var(--hat); margin-bottom:6px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:4px; }
@@ -70,15 +78,18 @@
 </head>
 <body>
 <header>
-  <div class="brand">ORBITAL<span>SACRED</span> PRO</div>
   <div class="row">
+    <div class="brand">ORBITAL<span>SACRED</span></div>
     <button id="btnStudio" onclick="toggleStudio()">🎛️ STUDIO</button>
+    <button onclick="scrollToZone('geoZone')" title="Přejít na kruh">⭕</button>
+    <button onclick="scrollToZone('torusZone')" title="Přejít na 2D/3D Torus">⬡</button>
+  </div>
+  <div class="row">
     <button onclick="tapTempo()">TAP</button>
-    <span id="bpmText" style="font-weight:900;font-size:0.78rem;color:var(--hat);min-width:52px;text-align:center;">135 BPM</span>
-    <input type="range" id="bpmSlider" min="75" max="180" value="135" style="width:62px;accent-color:var(--hat);touch-action:auto;" oninput="setBPM(this.value)">
+    <span id="bpmText" style="font-weight:900;font-size:0.76rem;color:var(--hat);min-width:50px;text-align:center;">135 BPM</span>
+    <input type="range" id="bpmSlider" min="75" max="180" value="135" style="width:56px;accent-color:var(--hat);touch-action:auto;" oninput="setBPM(this.value)">
     <button id="gyroBtn" onclick="toggleGyro()">📱</button>
     <button id="recBtn" onclick="toggleRecord()">⏺</button>
-    <button onclick="toggleFullscreen()">⛶</button>
     <button class="play-btn" id="playBtn" onclick="togglePlay()">▶ START</button>
   </div>
 </header>
@@ -115,7 +126,7 @@
     </div></div>
   </div>
 
-  <div class="zone center-zone">
+  <div class="zone center-zone" id="geoZone">
     <canvas id="geoCanvas" width="310" height="310"></canvas>
     <div class="hint-pill" id="geoHint">Vrstva: <strong style="color:var(--kick)">KICK</strong> • Táhni ↕ = tvar • ↔ = rotace • Pól: <strong style="color:var(--torus)">D moll</strong></div>
     <div class="macro-bar">
@@ -125,9 +136,20 @@
     </div>
   </div>
 
-  <div class="zone">
-    <div class="zone-hdr"><span class="zone-lbl" id="deckTitle">⬡ 2D Sacred Tonnetz</span><div class="row"><button id="btnViewHex" class="torus-on" style="padding:2px 7px;min-height:24px;font-size:0.64rem;" onclick="switchDeck('hex')">⬡ 2D</button><button id="btnViewTorus" style="padding:2px 7px;min-height:24px;font-size:0.64rem;" onclick="switchDeck('torus')">🍩 TORUS</button><button id="btnViewXY" style="padding:2px 7px;min-height:24px;font-size:0.64rem;" onclick="switchDeck('xy')">🎛️ XY</button></div></div>
-    <div class="deck-screen"><canvas id="hexCanvas" width="400" height="220"></canvas><canvas id="torusCanvas" width="400" height="220" class="hidden"></canvas><canvas id="xyCanvas" width="400" height="220" class="hidden"></canvas></div>
+  <div class="zone" id="torusZone">
+    <div class="zone-hdr">
+      <span class="zone-lbl" id="deckTitle">⬡ 2D Sacred Tonnetz</span>
+      <div class="row">
+        <button id="btnViewHex" class="torus-on" style="padding:2px 7px;min-height:24px;font-size:0.64rem;" onclick="switchDeck('hex')">⬡ 2D HEX</button>
+        <button id="btnViewTorus" style="padding:2px 7px;min-height:24px;font-size:0.64rem;" onclick="switchDeck('torus')">🍩 TORUS</button>
+        <button id="btnViewXY" style="padding:2px 7px;min-height:24px;font-size:0.64rem;" onclick="switchDeck('xy')">🎛️ XY</button>
+      </div>
+    </div>
+    <div class="deck-screen">
+      <canvas id="hexCanvas" width="400" height="230"></canvas>
+      <canvas id="torusCanvas" width="400" height="230" class="hidden"></canvas>
+      <canvas id="xyCanvas" width="400" height="230" class="hidden"></canvas>
+    </div>
     <div class="fx-grid">
       <button class="fx-btn" id="btnChord" onclick="toggleChord()">🔺 AKORD</button>
       <button class="fx-btn" id="btnMirror" onclick="toggleMirror()">🪞 MIRROR</button>
@@ -142,7 +164,7 @@
 let wakeLock=null;
 async function requestWakeLock(){try{if('wakeLock'in navigator)wakeLock=await navigator.wakeLock.request('screen');}catch(e){}}
 document.addEventListener('visibilitychange',()=>{if(wakeLock&&document.visibilityState==='visible')requestWakeLock();});
-function toggleFullscreen(){if(!document.fullscreenElement)document.documentElement.requestFullscreen().catch(()=>{});else document.exitFullscreen().catch(()=>{});}
+function scrollToZone(id){const el=document.getElementById(id);if(el)el.scrollIntoView({behavior:'smooth',block:'start'});}
 
 let audioCtx=null, masterLimiter=null, analyser=null, sidechainGain=null, lpFilter=null, hpFilter=null, shaper=null, delayNode=null, delayFb=null, delayWet=null, mediaDest=null, recorder=null, recChunks=[], isRec=false;
 let isPlaying=false, gyroOn=false, mirrorMode=false, chordMode=false, studioOpen=false, washOn=false, rollOn=false;
